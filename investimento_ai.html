@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthPath AI — O Teu Caminho Para a Liberdade Financeira</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8D5A3;
+  --gold-dark:#8B6914;
+  --dark:#07070D;
+  --dark2:#0F0F18;
+  --dark3:#161622;
+  --dark4:#1E1E2E;
+  --dark5:#26263A;
+  --text:#F0EDE8;
+  --text2:#B8B4AE;
+  --text3:#6E6A65;
+  --accent:#4ECDC4;
+  --accent2:#FF6B6B;
+  --green:#51CF66;
+  --border:rgba(201,168,76,0.18);
+  --border2:rgba(201,168,76,0.35);
+  --r:14px;
+  --r-sm:8px;
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--dark2);}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px;}
+
+/* ---- NAV ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;background:rgba(7,7,13,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold);letter-spacing:0.02em;}
+.logo span{color:var(--text2);font-weight:400;font-size:0.9rem;display:block;font-family:'DM Sans',sans-serif;letter-spacing:0.08em;}
+.nav-cta{background:var(--gold);color:var(--dark);padding:0.6rem 1.4rem;border-radius:var(--r-sm);font-weight:600;font-size:0.85rem;cursor:pointer;border:none;letter-spacing:0.04em;transition:all 0.2s;}
+.nav-cta:hover{background:var(--gold-light);}
+
+/* ---- HERO ---- */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,0.06) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(78,205,196,0.04) 0%,transparent 60%);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(201,168,76,0.1);border:1px solid var(--border2);border-radius:100px;padding:0.4rem 1rem;font-size:0.78rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2rem;}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;line-height:1.1;max-width:800px;margin:0 auto 1.5rem;}
+h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{font-size:1.1rem;color:var(--text2);max-width:520px;margin:0 auto 2.5rem;line-height:1.7;font-weight:300;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.btn-primary{background:var(--gold);color:var(--dark);padding:0.9rem 2rem;border-radius:var(--r-sm);font-weight:600;font-size:1rem;cursor:pointer;border:none;transition:all 0.2s;letter-spacing:0.02em;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-secondary{background:transparent;color:var(--text);padding:0.9rem 2rem;border-radius:var(--r-sm);font-weight:500;font-size:1rem;cursor:pointer;border:1px solid var(--border2);transition:all 0.2s;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;}
+.stat{text-align:center;}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--gold);}
+.stat-l{font-size:0.8rem;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;margin-top:0.2rem;}
+
+/* ---- PATHS SECTION ---- */
+section{padding:5rem 2rem;}
+.section-label{text-align:center;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;text-align:center;margin-bottom:1rem;}
+.section-sub{text-align:center;color:var(--text2);max-width:520px;margin:0 auto 3.5rem;line-height:1.7;}
+.paths-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto;}
+.path-card{background:var(--dark3);border:1px solid var(--border);border-radius:var(--r);padding:2rem;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+.path-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,0.05) 0%,transparent 60%);opacity:0;transition:opacity 0.3s;}
+.path-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.path-card:hover::before{opacity:1;}
+.path-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.2rem;}
+.path-icon.blue{background:rgba(78,205,196,0.12);}
+.path-icon.amber{background:rgba(201,168,76,0.12);}
+.path-icon.red{background:rgba(255,107,107,0.12);}
+.path-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:0.6rem;}
+.path-card p{font-size:0.9rem;color:var(--text2);line-height:1.6;}
+.path-badge{display:inline-block;margin-top:1.2rem;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:100px;}
+.badge-blue{background:rgba(78,205,196,0.1);color:var(--accent);}
+.badge-amber{background:rgba(201,168,76,0.1);color:var(--gold);}
+.badge-red{background:rgba(255,107,107,0.1);color:var(--accent2);}
+
+/* ---- QUESTIONNAIRE ---- */
+#questionario{background:var(--dark2);}
+.quiz-container{max-width:680px;margin:0 auto;}
+#quiz-wrapper{display:block;}
+#result-wrapper{display:none;}
+
+.progress-bar{height:3px;background:var(--dark4);border-radius:3px;margin-bottom:2.5rem;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:3px;transition:width 0.5s ease;}
+.progress-label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text3);margin-bottom:0.6rem;}
+
+.question-block{animation:fadeUp 0.4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.question-num{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;}
+.question-text{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:1.8rem;line-height:1.3;}
+.options-grid{display:flex;flex-direction:column;gap:0.75rem;}
+.option-btn{background:var(--dark3);border:1px solid var(--border);border-radius:var(--r-sm);padding:1rem 1.3rem;text-align:left;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.8rem;}
+.option-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+.option-btn.selected{border-color:var(--gold);background:rgba(201,168,76,0.12);color:var(--gold);}
+.option-letter{width:28px;height:28px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;flex-shrink:0;opacity:0.6;}
+.quiz-nav{display:flex;gap:1rem;margin-top:2rem;}
+.btn-back{background:transparent;border:1px solid var(--border);color:var(--text2);padding:0.75rem 1.5rem;border-radius:var(--r-sm);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.9rem;transition:all 0.2s;}
+.btn-back:hover{border-color:var(--text2);color:var(--text);}
+.btn-next{background:var(--gold);border:none;color:var(--dark);padding:0.75rem 1.8rem;border-radius:var(--r-sm);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;transition:all 0.2s;margin-left:auto;}
+.btn-next:hover{background:var(--gold-light);}
+.btn-next:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* ---- AI LOADING ---- */
+#ai-loading{display:none;text-align:center;padding:3rem 0;}
+.ai-spinner{width:56px;height:56px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1.5rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ai-loading-text{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text2);}
+.ai-dots span{display:inline-block;animation:dot 1.2s infinite;}
+.ai-dots span:nth-child(2){animation-delay:0.2s;}
+.ai-dots span:nth-child(3){animation-delay:0.4s;}
+@keyframes dot{0%,60%,100%{opacity:0.2;}30%{opacity:1;}}
+
+/* ---- RESULT ---- */
+#result-wrapper{max-width:680px;margin:0 auto;}
+.result-header{text-align:center;margin-bottom:2.5rem;}
+.result-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(81,207,102,0.1);border:1px solid rgba(81,207,102,0.3);border-radius:100px;padding:0.4rem 1rem;font-size:0.78rem;color:var(--green);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;}
+.result-title{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:0.8rem;}
+.result-sub{color:var(--text2);line-height:1.6;}
+.result-path-card{background:var(--dark3);border:1px solid var(--border2);border-radius:var(--r);padding:2rem;margin-bottom:1.5rem;}
+.result-path-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);margin-bottom:0.8rem;}
+.result-path-card p{color:var(--text2);line-height:1.7;font-size:0.95rem;}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0;}
+.profile-item{background:var(--dark4);border-radius:var(--r-sm);padding:1rem;}
+.profile-item label{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:0.3rem;}
+.profile-item span{font-size:0.95rem;font-weight:500;}
+.other-paths{margin-top:1.5rem;}
+.other-paths h4{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem;}
+.path-option{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.1rem;background:var(--dark4);border-radius:var(--r-sm);margin-bottom:0.6rem;cursor:pointer;border:1px solid transparent;transition:all 0.2s;}
+.path-option:hover{border-color:var(--border2);}
+.path-option-left{display:flex;align-items:center;gap:0.8rem;}
+.path-option-name{font-weight:500;font-size:0.95rem;}
+.path-option-desc{font-size:0.8rem;color:var(--text3);}
+.path-option-score{font-size:0.85rem;color:var(--gold);font-weight:600;}
+.btn-start-trial{width:100%;background:var(--gold);color:var(--dark);border:none;border-radius:var(--r-sm);padding:1rem;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;margin-top:1.5rem;transition:all 0.2s;letter-spacing:0.02em;}
+.btn-start-trial:hover{background:var(--gold-light);transform:translateY(-1px);}
+
+/* ---- CHAT / TRIAL ---- */
+#chat-section{display:none;background:var(--dark);}
+.chat-container{max-width:760px;margin:0 auto;}
+.chat-header{display:flex;align-items:center;gap:1rem;padding:1.5rem;background:var(--dark3);border-radius:var(--r);border:1px solid var(--border);margin-bottom:1.5rem;}
+.ai-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.chat-header-info h3{font-family:'Playfair Display',serif;font-size:1.1rem;}
+.chat-header-info p{font-size:0.82rem;color:var(--text2);}
+.trial-badge{margin-left:auto;background:rgba(81,207,102,0.1);border:1px solid rgba(81,207,102,0.25);border-radius:100px;padding:0.35rem 0.9rem;font-size:0.75rem;color:var(--green);font-weight:500;}
+.chat-messages{background:var(--dark2);border-radius:var(--r);border:1px solid var(--border);min-height:420px;max-height:520px;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem;}
+.msg{max-width:82%;display:flex;flex-direction:column;gap:0.3rem;animation:fadeUp 0.3s ease;}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-bubble{padding:0.9rem 1.1rem;border-radius:12px;font-size:0.92rem;line-height:1.6;}
+.msg.ai .msg-bubble{background:var(--dark4);border:1px solid var(--border);color:var(--text);}
+.msg.user .msg-bubble{background:var(--gold);color:var(--dark);font-weight:500;}
+.msg-sender{font-size:0.72rem;color:var(--text3);padding:0 0.3rem;}
+.msg.user .msg-sender{text-align:right;}
+.chat-input-row{display:flex;gap:0.75rem;}
+.chat-input{flex:1;background:var(--dark3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.85rem 1.1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.2s;}
+.chat-input:focus{border-color:var(--gold);}
+.chat-input::placeholder{color:var(--text3);}
+.btn-send{background:var(--gold);border:none;border-radius:var(--r-sm);padding:0.85rem 1.4rem;color:var(--dark);font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.9rem;transition:all 0.2s;white-space:nowrap;}
+.btn-send:hover{background:var(--gold-light);}
+.btn-send:disabled{opacity:0.5;cursor:not-allowed;}
+.typing-indicator{display:none;align-self:flex-start;}
+.typing-indicator .msg-bubble{display:flex;align-items:center;gap:4px;padding:0.9rem 1.1rem;}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:var(--text3);animation:typingDot 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+
+/* ---- HOW IT WORKS ---- */
+#como-funciona{background:var(--dark2);}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;max-width:900px;margin:0 auto;position:relative;}
+.steps::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:var(--border);z-index:0;}
+.step{text-align:center;padding:0 1.5rem;position:relative;z-index:1;}
+.step-num{width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin:0 auto 1.2rem;background:var(--dark2);}
+.step h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.5rem;}
+.step p{font-size:0.82rem;color:var(--text2);line-height:1.6;}
+
+/* ---- PRICING ---- */
+#precos{background:var(--dark);}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:860px;margin:0 auto;}
+.pricing-card{background:var(--dark3);border:1px solid var(--border);border-radius:var(--r);padding:2rem;}
+.pricing-card.featured{border-color:var(--gold);position:relative;}
+.featured-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 1rem;border-radius:100px;white-space:nowrap;}
+.pricing-name{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:0.5rem;}
+.pricing-price{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold);margin-bottom:0.3rem;}
+.pricing-price span{font-size:1rem;color:var(--text2);font-family:'DM Sans',sans-serif;font-weight:400;}
+.pricing-desc{font-size:0.85rem;color:var(--text2);margin-bottom:1.5rem;line-height:1.5;}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.8rem;}
+.pricing-features li{font-size:0.88rem;color:var(--text2);display:flex;align-items:flex-start;gap:0.6rem;}
+.pricing-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+.btn-plan{width:100%;border:1px solid var(--border2);border-radius:var(--r-sm);padding:0.85rem;background:transparent;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.btn-plan:hover{border-color:var(--gold);color:var(--gold);}
+.pricing-card.featured .btn-plan{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600;}
+.pricing-card.featured .btn-plan:hover{background:var(--gold-light);}
+
+/* ---- FOOTER ---- */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem;}
+.footer-tagline{font-size:0.82rem;color:var(--text3);margin-bottom:1.5rem;}
+.footer-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+.footer-links a{color:var(--text3);text-decoration:none;font-size:0.85rem;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:0.78rem;color:var(--text3);}
+
+/* ---- UTILS ---- */
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">WealthPath AI <span>Plataforma de Rendimento Online</span></div>
+  <button class="nav-cta" onclick="scrollToQuiz()">Começar Agora</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag"><span></span> IA Treinada para o Teu Perfil</div>
+  <h1>Descobre o Teu Caminho para a <em>Liberdade Financeira</em></h1>
+  <p class="hero-sub">A nossa IA analisa o teu perfil e guia-te através do programa de rendimento online mais adequado para ti — passo a passo, ao teu ritmo.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="scrollToQuiz()">Fazer o Questionário Gratuito</button>
+    <button class="btn-secondary" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">Como Funciona</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Programas Disponíveis</div></div>
+    <div class="stat"><div class="stat-n">14 Dias</div><div class="stat-l">Trial Gratuito</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Personalizado por IA</div></div>
+  </div>
+</section>
+
+<!-- PATHS -->
+<section id="programas">
+  <div class="section-label">Os Nossos Programas</div>
+  <h2>3 Caminhos Para Ganhar Online</h2>
+  <p class="section-sub">A IA escolhe o caminho ideal para o teu perfil, mas a decisão final é sempre tua.</p>
+  <div class="paths-grid">
+    <div class="path-card">
+      <div class="path-icon blue">🔗</div>
+      <h3>Intermediário Digital</h3>
+      <p>Conecta compradores e vendedores online sem precisares de stock. Ideal para quem tem boa comunicação e quer começar sem investimento inicial.</p>
+      <span class="path-badge badge-blue">Baixo Risco</span>
+    </div>
+    <div class="path-card">
+      <div class="path-icon amber">📈</div>
+      <h3>Day Trading</h3>
+      <p>Aprende a operar nos mercados financeiros com estratégia e disciplina. A IA adapta o programa ao teu perfil de risco e disponibilidade.</p>
+      <span class="path-badge badge-amber">Alto Potencial</span>
+    </div>
+    <div class="path-card">
+      <div class="path-icon red">📦</div>
+      <h3>Revenda Online</h3>
+      <p>Compra e revende produtos com margem garantida. Perfeito para quem prefere um modelo de negócio concreto e tangível.</p>
+      <span class="path-badge badge-red">Resultado Rápido</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="como-funciona">
+  <div class="section-label">Processo</div>
+  <h2>Como Funciona</h2>
+  <p class="section-sub">Em apenas 4 passos, a IA descobre o teu caminho ideal e começa a guiar-te.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Questionário</h4>
+      <p>Respondes a perguntas sobre o teu perfil, tempo disponível e objetivos.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Análise IA</h4>
+      <p>A IA analisa as tuas respostas e recomenda o caminho mais adequado para ti.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Trial 14 Dias</h4>
+      <p>Entras num programa personalizado e gratuito durante duas semanas.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Crescimento</h4>
+      <p>A IA adapta-se continuamente ao teu progresso, humor e disponibilidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="questionario">
+  <div class="section-label">Questionário</div>
+  <h2>Descobre o Teu Caminho</h2>
+  <p class="section-sub">Responde honestamente. A IA adapta tudo ao teu perfil real.</p>
+
+  <div class="quiz-container">
+    <!-- PROGRESS -->
+    <div class="progress-label">
+      <span id="progress-text">Pergunta 1 de 8</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+    <!-- QUIZ -->
+    <div id="quiz-wrapper">
+      <div class="question-block" id="question-block">
+        <div class="question-num" id="q-num">Pergunta 1</div>
+        <div class="question-text" id="q-text"></div>
+        <div class="options-grid" id="q-options"></div>
+        <div class="quiz-nav">
+          <button class="btn-back" id="btn-back" onclick="prevQuestion()" style="display:none">← Anterior</button>
+          <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled>Continuar →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI LOADING -->
+    <div id="ai-loading">
+      <div class="ai-spinner"></div>
+      <div class="ai-loading-text">A IA está a analisar o teu perfil<span class="ai-dots"><span>.</span><span>.</span><span>.</span></span></div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result-wrapper">
+      <div class="result-header">
+        <div class="result-badge">✓ Análise Concluída</div>
+        <div class="result-title" id="result-title">O Teu Caminho Ideal</div>
+        <p class="result-sub" id="result-sub"></p>
+      </div>
+      <div class="result-path-card">
+        <h3 id="rec-path-name"></h3>
+        <p id="rec-path-desc"></p>
+        <div class="profile-grid" id="profile-grid"></div>
+      </div>
+      <div class="other-paths">
+        <h4>Outros Caminhos Disponíveis</h4>
+        <div id="other-paths-list"></div>
+      </div>
+      <button class="btn-start-trial" onclick="startTrial()">🚀 Começar Trial Gratuito de 14 Dias</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT SECTION -->
+<section id="chat-section">
+  <div class="section-label">O Teu Mentor IA</div>
+  <h2>O Teu Programa Personalizado</h2>
+  <p class="section-sub" id="chat-intro-sub">A IA está pronta para começar o teu treino personalizado.</p>
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="ai-avatar">🤖</div>
+      <div class="chat-header-info">
+        <h3>Mentor WealthPath</h3>
+        <p id="chat-path-label">Programa: —</p>
+      </div>
+      <div class="trial-badge">Trial Gratuito • 14 dias</div>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="typing-indicator" id="typing-indicator">
+        <div class="msg-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chat-input" type="text" placeholder="Escreve a tua mensagem..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="btn-send" id="btn-send" onclick="sendMessage()">Enviar</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="precos">
+  <div class="section-label">Planos</div>
+  <h2>Após o Trial Gratuito</h2>
+  <p class="section-sub">Mantém o teu mentor IA ativo com um plano que se adapta ao teu orçamento.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Semanal</div>
+      <div class="pricing-price">€19<span>/semana</span></div>
+      <p class="pricing-desc">Para quem prefere flexibilidade total sem compromisso longo.</p>
+      <ul class="pricing-features">
+        <li>Acesso completo ao mentor IA</li>
+        <li>Sessões diárias adaptadas</li>
+        <li>Relatório de progresso semanal</li>
+        <li>Suporte por chat 7 dias</li>
+      </ul>
+      <button class="btn-plan" onclick="selectPlan('semanal')">Escolher Semanal</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-tag">Mais Popular</div>
+      <div class="pricing-name">Mensal</div>
+      <div class="pricing-price">€59<span>/mês</span></div>
+      <p class="pricing-desc">O equilíbrio perfeito entre custo e acompanhamento intensivo.</p>
+      <ul class="pricing-features">
+        <li>Tudo do plano semanal</li>
+        <li>Adaptação ao teu humor e ritmo</li>
+        <li>Análise aprofundada mensal</li>
+        <li>Acesso a todos os 3 programas</li>
+        <li>Comunidade privada</li>
+      </ul>
+      <button class="btn-plan" onclick="selectPlan('mensal')">Escolher Mensal</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">Anual</div>
+      <div class="pricing-price">€399<span>/ano</span></div>
+      <p class="pricing-desc">Para os mais comprometidos — poupa 44% em relação ao plano mensal.</p>
+      <ul class="pricing-features">
+        <li>Tudo do plano mensal</li>
+        <li>Sessão estratégica trimestral</li>
+        <li>Acesso antecipado a novidades</li>
+        <li>Mentor dedicado prioritário</li>
+        <li>Garantia de satisfação 30 dias</li>
+      </ul>
+      <button class="btn-plan" onclick="selectPlan('anual')">Escolher Anual</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WealthPath AI</div>
+  <div class="footer-tagline">O teu caminho para a liberdade financeira, guiado por inteligência artificial.</div>
+  <div class="footer-links">
+    <a href="#">Sobre Nós</a>
+    <a href="#">Privacidade</a>
+    <a href="#">Termos</a>
+    <a href="#">Contacto</a>
+    <a href="#">FAQ</a>
+  </div>
+  <div class="footer-copy">© 2025 WealthPath AI. Todos os direitos reservados. Investir envolve riscos. Resultados não são garantidos.</div>
+</footer>
+
+<script>
+// ===================== QUIZ DATA =====================
+const questions = [
+  {
+    text: "Quanto tempo por dia tens disponível para dedicar ao teu negócio online?",
+    options: ["Menos de 1 hora","Entre 1 a 3 horas","Entre 3 a 6 horas","Mais de 6 horas"]
+  },
+  {
+    text: "Como descreves a tua relação com o dinheiro e o risco?",
+    options: ["Prefiro segurança — detesto perder","Aceito algum risco se o retorno for bom","Gosto de desafios com alto potencial","Adoro o thrilling de apostar em grandes oportunidades"]
+  },
+  {
+    text: "Qual é o teu nível de paciência quando os resultados demoram a aparecer?",
+    options: ["Baixo — quero resultados rápidos","Médio — aguento alguns meses","Alto — consigo manter o foco por mais de 6 meses","Depende da situação"]
+  },
+  {
+    text: "Tens algum capital inicial disponível para investir?",
+    options: ["Não, quero começar sem dinheiro","Sim, menos de 500€","Sim, entre 500€ e 2.000€","Sim, mais de 2.000€"]
+  },
+  {
+    text: "Como te descreves em termos de comunicação e negociação?",
+    options: ["Introvertido — prefiro trabalhar sozinho","Amigável mas reservado","Gosto de comunicar e negociar","Sou muito comunicativo e persuasivo"]
+  },
+  {
+    text: "O que te motiva mais no trabalho?",
+    options: ["Estabilidade e previsibilidade","Liberdade e flexibilidade de horário","Crescimento e aprendizagem constante","Competição e superação de limites"]
+  },
+  {
+    text: "Qual a tua experiência com tecnologia e internet?",
+    options: ["Básica — uso email e redes sociais","Média — uso várias apps e ferramentas online","Boa — confortável com novas plataformas","Avançada — tenho conhecimentos técnicos"]
+  },
+  {
+    text: "Qual é o teu principal objetivo financeiro nos próximos 12 meses?",
+    options: ["Ter uma fonte extra de 200€ a 500€/mês","Substituir o meu emprego atual","Criar um negócio escalável","Gerar rendimentos passivos"]
+  }
+];
+
+let currentQ = 0;
+let answers = [];
+let selectedOpt = null;
+let userProfile = {};
+let recommendedPath = '';
+let chatHistory = [];
+
+const pathData = {
+  intermediario: {
+    name: "Intermediário Digital",
+    emoji: "🔗",
+    desc: "Com base no teu perfil, o caminho de Intermediário Digital é o mais adequado para ti. Tens boas capacidades de comunicação, preferes começar sem capital inicial e valorizas a flexibilidade. Vais aprender a conectar compradores e vendedores online, ganhando comissão por cada negócio fechado — sem stock, sem risco elevado.",
+    score: 0
+  },
+  trading: {
+    name: "Day Trading",
+    emoji: "📈",
+    desc: "O teu perfil indica uma boa aptidão para o Day Trading. Tens tolerância ao risco, disponibilidade de tempo e motivação para aprender continuamente. A IA vai ensinar-te análise técnica, gestão de risco e estratégias adaptadas ao teu estilo — passo a passo, ao teu próprio ritmo.",
+    score: 0
+  },
+  revenda: {
+    name: "Revenda Online",
+    emoji: "📦",
+    desc: "O modelo de Revenda Online adapta-se perfeitamente ao teu perfil. Preferes resultados concretos e tangíveis, tens algum capital inicial e gostas de trabalhar de forma independente. Vais aprender a encontrar produtos com margem, listar e vender nas melhores plataformas europeias.",
+    score: 0
+  }
+};
+
+// ===================== QUIZ LOGIC =====================
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-num').textContent = `Pergunta ${currentQ + 1}`;
+  document.getElementById('q-text').textContent = q.text;
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectOption(i);
+    opts.appendChild(btn);
+  });
+  selectedOpt = answers[currentQ] !== undefined ? answers[currentQ] : null;
+  const pct = Math.round((currentQ / questions.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `Pergunta ${currentQ + 1} de ${questions.length}`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('btn-back').style.display = currentQ > 0 ? 'block' : 'none';
+  document.getElementById('btn-next').disabled = selectedOpt === null;
+  document.getElementById('btn-next').textContent = currentQ === questions.length - 1 ? 'Ver Resultado IA →' : 'Continuar →';
+}
+
+function selectOption(i) {
+  selectedOpt = i;
+  answers[currentQ] = i;
+  document.querySelectorAll('.option-btn').forEach((b, idx) => {
+    b.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQuestion() {
+  if (selectedOpt === null) return;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    analyzeAndShowResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+// ===================== AI ANALYSIS =====================
+function analyzeAndShowResult() {
+  document.getElementById('quiz-wrapper').style.display = 'none';
+  document.getElementById('ai-loading').style.display = 'block';
+
+  // Score paths based on answers
+  const scores = { intermediario: 0, trading: 0, revenda: 0 };
+
+  // Q0: time available
+  const time = [0,1,2,3][answers[0]];
+  if (time === 0) scores.intermediario += 3;
+  if (time === 1) { scores.intermediario += 2; scores.revenda += 2; }
+  if (time >= 2) scores.trading += 3;
+
+  // Q1: risk tolerance
+  const risk = answers[1];
+  if (risk === 0) scores.intermediario += 3;
+  if (risk === 1) scores.revenda += 3;
+  if (risk === 2) scores.trading += 3;
+  if (risk === 3) scores.trading += 4;
+
+  // Q2: patience
+  const patience = answers[2];
+  if (patience === 0) { scores.intermediario += 2; scores.revenda += 2; }
+  if (patience >= 2) scores.trading += 2;
+
+  // Q3: capital
+  const capital = answers[3];
+  if (capital === 0) scores.intermediario += 4;
+  if (capital === 1) { scores.revenda += 2; scores.intermediario += 2; }
+  if (capital >= 2) { scores.trading += 3; scores.revenda += 3; }
+
+  // Q4: communication
+  const comm = answers[4];
+  if (comm >= 2) scores.intermediario += 3;
+  if (comm <= 1) scores.revenda += 2;
+
+  // Q5: motivation
+  const motiv = answers[5];
+  if (motiv === 0) scores.revenda += 2;
+  if (motiv === 1) scores.intermediario += 2;
+  if (motiv === 2) scores.trading += 2;
+  if (motiv === 3) scores.trading += 3;
+
+  // Q6: tech
+  const tech = answers[6];
+  if (tech >= 2) scores.trading += 2;
+
+  // Q7: goal
+  const goal = answers[7];
+  if (goal === 0) { scores.intermediario += 2; scores.revenda += 2; }
+  if (goal === 1) scores.intermediario += 2;
+  if (goal === 2) { scores.trading += 2; scores.revenda += 2; }
+  if (goal === 3) scores.trading += 3;
+
+  // Find best path
+  const best = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+  recommendedPath = best;
+
+  // Build user profile
+  const timeLabels = ['Menos de 1h/dia','1 a 3h/dia','3 a 6h/dia','Mais de 6h/dia'];
+  const riskLabels = ['Avesso ao Risco','Moderado','Amante do Risco','Alto Risco'];
+  const patienceLabels = ['Baixa','Média','Alta','Variável'];
+  const goalLabels = ['Extra 200€-500€/mês','Substituir Emprego','Negócio Escalável','Rendimento Passivo'];
+
+  userProfile = {
+    tempo: timeLabels[answers[0]],
+    risco: riskLabels[answers[1]],
+    paciencia: patienceLabels[answers[2]],
+    objetivo: goalLabels[answers[7]],
+    scores
+  };
+
+  pathData.intermediario.score = scores.intermediario;
+  pathData.trading.score = scores.trading;
+  pathData.revenda.score = scores.revenda;
+
+  const maxScore = Math.max(...Object.values(scores));
+  Object.keys(pathData).forEach(k => {
+    pathData[k].pct = Math.round((pathData[k].score / maxScore) * 100);
+  });
+
+  setTimeout(() => showResult(), 3200);
+}
+
+function showResult() {
+  document.getElementById('ai-loading').style.display = 'none';
+  document.getElementById('result-wrapper').style.display = 'block';
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-text').textContent = 'Análise Completa';
+  document.getElementById('progress-pct').textContent = '100%';
+
+  const path = pathData[recommendedPath];
+  document.getElementById('result-title').textContent = `O Teu Caminho: ${path.name}`;
+  document.getElementById('result-sub').textContent = 'Com base nas tuas respostas, a IA recomenda o seguinte percurso. A decisão final é sempre tua.';
+  document.getElementById('rec-path-name').textContent = `${path.emoji} ${path.name}`;
+  document.getElementById('rec-path-desc').textContent = path.desc;
+
+  document.getElementById('profile-grid').innerHTML = `
+    <div class="profile-item"><label>Tempo Disponível</label><span>${userProfile.tempo}</span></div>
+    <div class="profile-item"><label>Perfil de Risco</label><span>${userProfile.risco}</span></div>
+    <div class="profile-item"><label>Paciência</label><span>${userProfile.paciencia}</span></div>
+    <div class="profile-item"><label>Objetivo</label><span>${userProfile.objetivo}</span></div>
+  `;
+
+  const others = Object.entries(pathData).filter(([k]) => k !== recommendedPath);
+  document.getElementById('other-paths-list').innerHTML = others.map(([k, p]) => `
+    <div class="path-option" onclick="selectAlternatePath('${k}')">
+      <div class="path-option-left">
+        <span style="font-size:1.4rem">${p.emoji}</span>
+        <div>
+          <div class="path-option-name">${p.name}</div>
+          <div class="path-option-desc">Compatibilidade com o teu perfil</div>
+        </div>
+      </div>
+      <div class="path-option-score">${p.pct}%</div>
+    </div>
+  `).join('');
+}
+
+function selectAlternatePath(k) {
+  recommendedPath = k;
+  showResult();
+}
+
+// ===================== TRIAL / CHAT =====================
+function startTrial() {
+  document.getElementById('chat-section').style.display = 'block';
+  const path = pathData[recommendedPath];
+  document.getElementById('chat-path-label').textContent = `Programa: ${path.name}`;
+  document.getElementById('chat-section').scrollIntoView({behavior:'smooth'});
+
+  const welcomeMsg = buildWelcomeMsg(path);
+  addAIMessage(welcomeMsg);
+}
+
+function buildWelcomeMsg(path) {
+  const timeMap = {
+    'Menos de 1h/dia': 'pouco tempo disponível',
+    '1 a 3h/dia': '1 a 3 horas por dia',
+    '3 a 6h/dia': '3 a 6 horas por dia',
+    'Mais de 6h/dia': 'muita disponibilidade de tempo'
+  };
+  const riskMap = {
+    'Avesso ao Risco': 'preferes segurança',
+    'Moderado': 'tens tolerância moderada ao risco',
+    'Amante do Risco': 'gostas de desafios',
+    'Alto Risco': 'aceitas riscos elevados'
+  };
+  return `Olá! 👋 Bem-vindo ao teu programa de ${path.name}!\n\nAnalisei o teu perfil e sei que tens ${timeMap[userProfile.tempo] || 'um certo tempo disponível'} e que ${riskMap[userProfile.risco] || 'tens o teu perfil de risco'}. O teu objetivo é ${userProfile.objetivo.toLowerCase()}.\n\nVou adaptar cada sessão ao teu ritmo e estilo. Vamos começar de forma simples — a tua primeira missão é perceber o modelo de negócio. Tens 5 a 10 minutos agora para começar?\n\nEstás pronto para o primeiro passo? 🚀`;
+}
+
+function addAIMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const typing = document.getElementById('typing-indicator');
+  typing.style.display = 'none';
+  const div = document.createElement('div');
+  div.className = 'msg ai';
+  div.innerHTML = `<span class="msg-sender">Mentor IA</span><div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>`;
+  msgs.insertBefore(div, typing);
+  msgs.scrollTop = msgs.scrollHeight;
+  chatHistory.push({role:'assistant', content: text});
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const typing = document.getElementById('typing-indicator');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.innerHTML = `<span class="msg-sender">Tu</span><div class="msg-bubble">${text}</div>`;
+  msgs.insertBefore(div, typing);
+  msgs.scrollTop = msgs.scrollHeight;
+  chatHistory.push({role:'user', content: text});
+  // Show typing
+  typing.style.display = 'flex';
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const btn = document.getElementById('btn-send');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  btn.disabled = true;
+  addUserMessage(text);
+
+  const path = pathData[recommendedPath];
+  const systemPrompt = `És um mentor de investimento e rendimento online em português de Portugal. Trabalhas para a plataforma WealthPath AI.
+
+O utilizador está no programa: ${path.name}.
+
+Perfil do utilizador:
+- Tempo disponível: ${userProfile.tempo}
+- Perfil de risco: ${userProfile.risco}
+- Paciência: ${userProfile.paciencia}
+- Objetivo: ${userProfile.objetivo}
+
+Regras importantes:
+1. Fala SEMPRE em português de Portugal (não brasileiro)
+2. Adapta sempre a linguagem e complexidade ao perfil do utilizador
+3. Sê motivador, prático e direto ao ponto
+4. Dá tarefas concretas e pequenas para o utilizador executar
+5. Pergunta sobre o estado de espírito e disponibilidade quando relevante
+6. Nunca sejas demasiado técnico logo no início
+7. Usa emojis com moderação para deixar a conversa mais humana
+8. Para o programa ${path.name}, foca-te em ensinar os fundamentos de forma gradual
+9. Adapta o ritmo ao tempo disponível do utilizador (${userProfile.tempo})
+10. Se o utilizador parecer desmotivado ou confuso, simplifica e encoraja`;
+
+  const messages = chatHistory.map(m => ({role: m.role, content: m.content}));
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(b => b.text || '').join('') || 'Desculpa, ocorreu um erro. Tenta novamente.';
+    addAIMessage(reply);
+  } catch(e) {
+    addAIMessage('Desculpa, não consegui ligar ao servidor. Verifica a tua ligação e tenta novamente.');
+  }
+
+  btn.disabled = false;
+  input.focus();
+}
+
+// ===================== UTILS =====================
+function scrollToQuiz() {
+  document.getElementById('questionario').scrollIntoView({behavior:'smooth'});
+}
+
+function selectPlan(plan) {
+  const labels = {semanal:'Semanal — €19/semana', mensal:'Mensal — €59/mês', anual:'Anual — €399/ano'};
+  alert(`✅ Plano ${labels[plan]} selecionado!\n\nEm breve receberás um email com as instruções de pagamento.\n\n(Esta é uma demonstração — integração de pagamento disponível em produção)`);
+}
+
+// ===================== INIT =====================
+renderQuestion();
+</script>
+</body>
+</html>
